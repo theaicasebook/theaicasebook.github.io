@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance: how the harness works in practice | Model and Table</title>
+<meta name="description" content="A practical, proportionate way to govern AI agents: a register, three risk tiers, decision rights, real approvals, an owner per agent and a review rhythm that actually happens.">
+<link rel="canonical" href="https://modelandtable.com/insights/governance-the-harness-in-practice/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Governance: how the harness works in practice | Model and Table">
+<meta property="og:description" content="A practical, proportionate way to govern AI agents: a register, three risk tiers, decision rights, real approvals, an owner per agent and a review rhythm that actually happens.">
+<meta property="og:url" content="https://modelandtable.com/insights/governance-the-harness-in-practice/">
+<meta property="og:image" content="https://modelandtable.com/img/report-score.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1F4E79}a:hover{color:#163a5c}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.crumb{font-size:14px;color:#5B6B7B;margin:0 0 20px}.crumb a{color:#5B6B7B}
+.kicker{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B8410A}
+h1{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-size:44px;line-height:1.15;color:#0F2A44}
+.sub{margin:-6px 0 18px;font-size:13px;color:#5B6B7B}
+.stand{margin:0 0 40px;padding-bottom:24px;border-bottom:1px solid #D6E4F2;font-size:21px;color:#3E4D5C;font-style:italic}
+.byline{margin:0 0 40px;font-size:15px;color:#5B6B7B;border-bottom:1px solid #D6E4F2;padding-bottom:24px}
+.prose{font-size:18px;line-height:1.7;color:#1B2A3A}
+.prose h3{font-family:'Source Serif 4',Georgia,serif;font-size:27px;color:#1F4E79;margin:44px 0 12px;line-height:1.25}
+.prose p{margin:0 0 18px}.prose ul,.prose ol{margin:0 0 20px;padding-left:24px}.prose li{margin:0 0 10px}
+.prose blockquote{margin:28px 0;padding:22px 26px;background:#EEF3F8;border-radius:8px;font-size:19px;color:#0F2A44}
+.prose blockquote p:last-child{margin-bottom:0}
+.prose table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px}
+.prose th{text-align:left;background:#1F4E79;color:#fff;padding:10px 12px;font-weight:600}
+.prose td{padding:10px 12px;border-bottom:1px solid #D6E4F2;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.nw{white-space:nowrap}
+.dot{color:#D6E4F2;letter-spacing:1px}.dot.on{color:#1F4E79}
+.sources{font-size:14px;color:#5B6B7B;line-height:1.6;margin-top:32px}
+.cta{margin:48px 0 0;padding:32px;background:#0F2A44;color:#E8EEF4;border-radius:8px}
+.cta h2{margin:0 0 10px;font-family:'Source Serif 4',Georgia,serif;font-size:26px;color:#fff}
+.cta p{margin:0 0 20px;font-size:17px}
+.btn{display:inline-block;background:#FF6719;color:#0F2A44;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700}
+.btn:hover{color:#0F2A44;background:#ff7f3d}
+.more{margin-top:56px}.more h2{font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#0F2A44;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:8px;background:#ffffff;border:1px solid #D6E4F2;border-radius:8px;padding:24px;text-decoration:none;color:#1B2A3A}
+.card:hover{border-color:#1F4E79;color:#1B2A3A}
+.card .s{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B8410A}
+.card h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#0F2A44}
+.card p{margin:0;font-size:15px;color:#3E4D5C}
+.card .r{margin-top:auto;font-size:14px;font-weight:600;color:#1F4E79}
+@media (max-width:640px){h1{font-size:34px}.prose{font-size:17px}.wrap{padding-top:36px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Governance: how the harness works in practice", "description": "A practical, proportionate way to govern AI agents: a register, three risk tiers, decision rights, real approvals, an owner per agent and a review rhythm that actually happens.", "author": {"@type": "Person", "name": "Delzad Dalal", "url": "https://modelandtable.com/#about"}, "publisher": {"@type": "Organization", "name": "Model and Table", "url": "https://modelandtable.com"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://modelandtable.com/insights/governance-the-harness-in-practice/", "image": "https://modelandtable.com/img/report-score.jpg"}</script>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2A3A; background: #ffffff; line-height: 1.55">
+<header style="border-bottom: 1px solid #D6E4F2; background: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0F2A44">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect x="1" y="1" width="20" height="20" fill="#1F4E79"></rect><rect x="13" y="13" width="20" height="20" fill="none" stroke="#1F4E79" stroke-width="2"></rect><rect x="13" y="13" width="8" height="8" fill="#FF6719"></rect></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; letter-spacing: 0.01em">Model and Table</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6B7B">Data and AI advisory</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="/#services" style="color: #1B2A3A; text-decoration: none">Services</a>
+<a href="/#how" style="color: #1B2A3A; text-decoration: none">How it works</a>
+<a href="/#sample" style="color: #1B2A3A; text-decoration: none">What you get</a>
+<a href="/#pricing" style="color: #1B2A3A; text-decoration: none">Pricing</a>
+<a href="/insights/" style="color: #1B2A3A; text-decoration: none">Insights</a>
+<a href="/#about" style="color: #1B2A3A; text-decoration: none">About</a>
+<a href="https://cal.com/modelandtable/intro" style="background: #1F4E79; color: #ffffff; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600">Book a free call</a>
+</nav>
+</div>
+</header>
+<main>
+<article class="wrap">
+<p class="crumb"><a href="/">Home</a> › <a href="/insights/">Insights</a> › Agentic AI</p>
+<p class="kicker">Agentic AI</p>
+<h1>Governance: how the harness works in practice</h1>
+<p class="sub">By Delzad Dalal, founder of Model and Table · 3 December 2026 · 3 min read</p>
+<p class="stand">Governance isn&#x27;t a policy document in a drawer. It&#x27;s the routine that keeps your agents doing what you meant.</p>
+<div class="prose">
+<p>In <a href="/insights/the-agentic-layer/">The agentic layer</a> I described the harness: the control layer around every agent, made of decision rights, real approval gates, logs, monitoring, and an owner with an off switch. This piece covers how that works week to week, at a level any leadership team can run.</p>
+<p>The aim is proportion. A writing assistant doesn't need a committee. An agent that can change prices or email customers does.</p>
+<h3>Step 1: Know what you have</h3>
+<p>You can't govern agents you don't know about. Start a simple register: every AI tool and agent in use, what it does, what data it touches, what it's allowed to do and who owns it. Include the tools staff adopted on their own. In most businesses this first list is longer than anyone expects.</p>
+<h3>Step 2: Sort them by risk</h3>
+<p>Not every agent needs the same control. Three tiers are enough for most firms:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Typical examples</th>
+<th>Oversight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>Assistants for drafting and summarising, internal search</td>
+<td>Approved tools list, clear rules on which data can go in</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Workflows that read documents or update internal records</td>
+<td>Approve by exception, regular sampling, a named owner</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Anything that touches money, customers, prices or live systems</td>
+<td>Approval before action, full logs, outcome monitoring, a tested off switch</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tier decides everything that follows, so agree it before anything goes live.</p>
+<h3>Step 3: Write down the decision rights</h3>
+<p>For every medium and high-tier agent, one page answers three questions: what it may do on its own, what needs a person's approval and what it may never do. This is the single most useful governance document you'll write, and most businesses don't have one.</p>
+<h3>Step 4: Make approvals and monitoring real</h3>
+<p>An approval nobody reads is worse than none, because it creates false comfort. Keep approvals for decisions that matter, show the person <em>why</em> the agent wants to act, and sample a share of everything else. Monitor outcomes, not just uptime: are the invoices matched correctly, are the quotes priced right, are customers getting accurate answers?</p>
+<h3>Step 5: Own the whole life of the agent</h3>
+<p>Every agent has a named owner with the authority to change its scope, pause it or retire it. Changes, such as a new data source, a new tool or a new model, go through a quick check before they go live. Agents that are no longer earning their keep get switched off, not left running quietly in the background.</p>
+<h3>Step 6: Review on a rhythm</h3>
+<p>Governance fails when it's a one-off. A light routine keeps it alive:</p>
+<ul>
+<li><strong>Monthly:</strong> the owner reviews a sample of each high-tier agent's decisions and any incidents.</li>
+<li><strong>Quarterly:</strong> the leadership team reviews the register, the tiers and what each agent is delivering against its cost.</li>
+<li><strong>Whenever something changes:</strong> a new agent, a new use or a near miss triggers a quick re-check of its tier and decision rights.</li>
+</ul>
+<h3>Who runs it</h3>
+<p>Just as most businesses now have someone accountable for data, they need someone accountable for AI. In a smaller firm that might be part of an existing role. What matters is that one person owns the register, the tiers and the review rhythm, and has the standing to say no.</p>
+<blockquote>
+<p><strong>Why bother now?</strong> Customers and regulators are starting to expect it. BSI awarded its 50th certificate for ISO/IEC 42001, the international standard for AI management systems, in October 2026, more than tripling 2025's total in a single year. In the EU, the AI Act's main obligations for high-risk systems now apply from December 2027. A simple, proportionate harness puts you ahead of both, without the bureaucracy.</p>
+</blockquote>
+<h3>What this means for leaders</h3>
+<p>You don't need a governance department. You need a register, three tiers, a one-page set of decision rights per agent, an owner for each one and a review rhythm that actually happens. That's the harness in practice, and it's what lets you use more AI with confidence rather than less.</p>
+</div>
+<div class="sources"><p><em>Sources:</em> <a href="https://www.bsigroup.com/en-GB/insights-and-media/media-centre/press-releases/2026/november/bsi-awards-its-50th-iso-iec-42001-certificate/">BSI, "BSI awards its 50th ISO/IEC 42001 certificate" (Nov 2026)</a> · <a href="https://www.orrick.com/ja-JP/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes">Orrick, "EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes" (Jul 2026)</a></p></div>
+<aside class="cta"><h2>Where does your business stand?</h2><p>The One-Hour AI Feasibility Audit shows where AI would make or save money in your business, and what has to be in place first.</p><a class="btn" href="https://cal.com/modelandtable/intro">Book a free 20-minute call</a></aside>
+<section class="more"><h2>Keep reading</h2><div class="grid"><a class="card" href="/insights/the-agentic-layer/"><span class="s">Agentic AI</span><h3>The agentic layer: managing agents, not people</h3><p>AI agents now draft, decide and act. Here&#x27;s how to keep people genuinely in control: three oversight models, five ways they break, and the harness that fixes them.</p><span class="r">Read · 3 min</span></a><a class="card" href="/insights/what-does-the-future-look-like/"><span class="s">Agentic AI</span><h3>What does the future look like? Learn the expensive lessons early</h3><p>Most AI pilots stall, yet staff use AI every day. The costly lessons are already visible, and what a team looks like when AI does 90% of the routine work.</p><span class="r">Read · 3 min</span></a></div></section>
+</article>
+</main>
+<footer style="background: #0F2A44; color: #C9D6E3; padding: 40px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 15px">
+<div style="flex: 1 1 360px">
+<p style="margin: 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; color: #ffffff">Model and Table</p>
+<p style="margin: 0 0 14px">Data and AI advisory for established businesses.</p>
+<p style="margin: 0; font-size: 13px; color: #9FB2C6">© 2026 Model and Table. Model and Table is a trading name of Delzad Dalal. United Kingdom.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="mailto:delzad@modelandtable.com" style="color: #ffffff">delzad@modelandtable.com</a>
+<a href="https://cal.com/modelandtable/intro" style="color: #ffffff">Book a free 20-minute call</a>
+<a href="https://x.com/DelBuildsAI" style="color: #ffffff">X</a>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>
