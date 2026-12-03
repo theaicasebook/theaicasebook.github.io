@@ -51,6 +51,7 @@ h1{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-size:44px;lin
 .card h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.3;color:#0F2A44}
 .card p{margin:0;font-size:15px;color:#3E4D5C}
 .card .r{margin-top:auto;font-size:14px;font-weight:600;color:#1F4E79}
+@media (max-width:640px){header nav a[href$='#services'],header nav a[href$='#how'],header nav a[href$='#sample'],header nav a[href$='#about'],header nav a[href$='#pricing']{display:none}header nav{gap:14px !important;width:100%;flex-wrap:nowrap !important;font-size:14px !important}header nav a{padding:10px 0;white-space:nowrap}header nav a[href*='cal.com']{margin-left:auto;padding:10px 14px !important}footer a{display:inline-block;padding:8px 0}}
 @media (max-width:640px){h1{font-size:34px}.prose{font-size:17px}.wrap{padding-top:36px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Insights | Model and Table", "url": "https://modelandtable.com/insights/", "hasPart": [{"@type": "Article", "headline": "The agentic layer: managing agents, not people", "url": "https://modelandtable.com/insights/the-agentic-layer/"}, {"@type": "Article", "headline": "What does the future look like? Learn the expensive lessons early", "url": "https://modelandtable.com/insights/what-does-the-future-look-like/"}, {"@type": "Article", "headline": "BI isn't dead. The job description is.", "url": "https://modelandtable.com/insights/bi-isnt-dead/"}, {"@type": "Article", "headline": "What kinds of agents are there? And what each one needs", "url": "https://modelandtable.com/insights/kinds-of-agents/"}, {"@type": "Article", "headline": "Governance: how the harness works in practice", "url": "https://modelandtable.com/insights/governance-the-harness-in-practice/"}, {"@type": "Article", "headline": "Vibe coded, but professionally checked", "url": "https://modelandtable.com/insights/vibe-coded-professionally-checked/"}, {"@type": "Article", "headline": "Buy vs build: what the decision really comes down to", "url": "https://modelandtable.com/insights/buy-vs-build/"}, {"@type": "Article", "headline": "Two revenue figures: why the books and the sales system disagree", "url": "https://modelandtable.com/insights/two-revenue-figures/"}, {"@type": "Article", "headline": "Quote speed wins jobs: where AI helps in sales and quoting", "url": "https://modelandtable.com/insights/quote-speed-wins-jobs/"}, {"@type": "Article", "headline": "How to judge an AI pitch: ten questions for any supplier", "url": "https://modelandtable.com/insights/how-to-judge-an-ai-pitch/"}]}</script>
@@ -95,6 +96,14 @@ h1{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-size:44px;lin
 </div>
 </footer>
 </div>
+<script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','gclid','twclid'],t={},h=false;
+k.forEach(function(x){if(q.get(x)){t[x]=q.get(x);h=true}});
+try{if(h)sessionStorage.setItem('mt_src',JSON.stringify(t));else t=JSON.parse(sessionStorage.getItem('mt_src')||'{}')}catch(e){}
+if(!Object.keys(t).length)return;
+var ref=[t.utm_source,t.utm_medium,t.utm_campaign].filter(Boolean).join('-').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200);
+document.querySelectorAll('a[href*="cal.com/modelandtable"],a[href*="buy.stripe.com"]').forEach(function(a){var u=new URL(a.href);
+if(u.hostname.indexOf('stripe')>-1){if(ref)u.searchParams.set('client_reference_id',ref)}else{Object.keys(t).forEach(function(x){u.searchParams.set(x,t[x])})}
+a.href=u.toString()})}catch(e){}})();</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a09c6dc587e446a69daf29a68c9ff367"}'></script>
 </body>
 </html>
