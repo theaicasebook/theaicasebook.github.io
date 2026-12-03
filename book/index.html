@@ -93,8 +93,8 @@ h1{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-size:44px;lin
 (function(){var link="modelandtable/intro",t={};try{t=JSON.parse(sessionStorage.getItem('mt_src')||'{}')}catch(e){}
 var qs=Object.keys(t).map(function(k){return k+'='+encodeURIComponent(t[k])}).join('&');if(qs)link+='?'+qs;
 Cal("init","intro",{origin:"https://cal.com"});
-Cal.ns.intro("inline",{elementOrSelector:"#mt-cal",config:{layout:"month_view"},calLink:link});
-Cal.ns.intro("ui",{styles:{branding:{brandColor:"#1F4E79"}},hideEventTypeDetails:false,layout:"month_view"});
+Cal.ns.intro("inline",{elementOrSelector:"#mt-cal",config:{layout:"month_view",theme:"light"},calLink:link});
+Cal.ns.intro("ui",{theme:"light",styles:{branding:{brandColor:"#1F4E79"}},hideEventTypeDetails:false,layout:"month_view"});
 Cal.ns.intro("on",{action:"bookingSuccessful",callback:function(){setTimeout(function(){location.href="/thank-you/?booked=1"},1500)}});})();</script>
 </main>
 <footer style="background: #0F2A44; color: #C9D6E3; padding: 40px 24px">
