@@ -2,6 +2,10 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+function mtLoadTag(){if(window.mtTag)return;window.mtTag=1;gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('js',new Date());var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-K9MPRGXV';document.head.appendChild(s);}
+try{if(localStorage.getItem('mt_consent')==='yes')mtLoadTag();}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quote speed wins jobs: where AI helps in sales and quoting | Model and Table</title>
 <meta name="description" content="Same-day quotes win far more often. Why merchant quotes are slow, where AI genuinely helps draft and chase them, and the data that has to be right first.">
@@ -150,6 +154,8 @@ h1{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-size:44px;lin
 <a href="mailto:delzad@modelandtable.com" style="color: #ffffff">delzad@modelandtable.com</a>
 <a href="https://cal.com/modelandtable/intro" style="color: #ffffff">Book a free 20-minute call</a>
 <a href="https://x.com/DelBuildsAI" style="color: #ffffff">X</a>
+<a href="/privacy/" style="color: #ffffff">Privacy and cookies</a>
+<a href="#" onclick="mtCookieSettings();return false" style="color: #ffffff">Cookie settings</a>
 </div>
 </div>
 </footer>
@@ -162,6 +168,12 @@ var ref=[t.utm_source,t.utm_medium,t.utm_campaign].filter(Boolean).join('-').rep
 document.querySelectorAll('a[href*="cal.com/modelandtable"],a[href*="buy.stripe.com"]').forEach(function(a){var u=new URL(a.href);
 if(u.hostname.indexOf('stripe')>-1){if(ref)u.searchParams.set('client_reference_id',ref)}else{Object.keys(t).forEach(function(x){u.searchParams.set(x,t[x])})}
 a.href=u.toString()})}catch(e){}})();</script>
+<div id="mt-cc" role="dialog" aria-label="Cookie choice" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#0F2A44;color:#E8EEF4;border-left:6px solid #FF6719;border-radius:8px;padding:18px 20px;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 12px">We'd like to use cookies to see which of our ads bring people to this site. Nothing is set unless you accept. <a href="/privacy/" style="color:#fff">Privacy and cookies</a></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="mtChoose('yes')" style="flex:1 1 120px;background:#FF6719;color:#0F2A44;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer">Accept</button><button type="button" onclick="mtChoose('no')" style="flex:1 1 120px;background:#fff;color:#0F2A44;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer">Reject</button></div></div>
+<script>function mtChoose(v){try{localStorage.setItem('mt_consent',v);}catch(e){}document.getElementById('mt-cc').style.display='none';if(v==='yes')mtLoadTag();else if(window.mtTag)location.reload();}
+function mtCookieSettings(){try{localStorage.removeItem('mt_consent');}catch(e){}document.getElementById('mt-cc').style.display='block';}
+(function(){var c=null;try{c=localStorage.getItem('mt_consent');}catch(e){}if(c!=='yes'&&c!=='no')document.getElementById('mt-cc').style.display='block';})();</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a09c6dc587e446a69daf29a68c9ff367"}'></script>
 </body>
 </html>
