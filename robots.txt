@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /files/the-15-minute-quote.pdf
+Disallow: /files/stop-losing-enquiries.pdf
 
 Sitemap: https://modelandtable.com/sitemap.xml
