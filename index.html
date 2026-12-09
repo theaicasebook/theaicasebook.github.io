@@ -44,6 +44,9 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .step{width:44px;height:44px;border-radius:8px;border:1px solid #C9D3E1;background:#ffffff;font-size:20px;cursor:pointer;color:#13294B}
 .dept{border-radius:99px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;min-height:36px;border:1px solid #C9D3E1;background:#ffffff;color:#13294B}
 .dept[aria-pressed=true]{background:#13294B;color:#ffffff;border-color:#13294B}
+.mt{font:inherit;text-align:left;cursor:pointer;background:#ffffff;border:1px solid #D6E4F2;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:44px}
+.mt[aria-pressed=true]{border:2px solid #13294B;padding:9px}
+.mt:focus-visible{outline:3px solid #C2560F;outline-offset:2px}
 .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:#C2560F;color:#ffffff;font-size:12px;font-weight:700}
 @media (max-width:760px){header nav a.hm{display:none}h1{font-size:38px !important}h2{font-size:30px !important}}
 </style>
@@ -59,7 +62,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
 <a href="/services/" style="text-decoration: none">Services and prices</a>
-<a class="hm" href="/#dashboard" style="text-decoration: none">Dashboard demo</a>
+<a class="hm" href="/dashboard-demo/" style="text-decoration: none">Dashboard demo</a>
 <a class="hm" href="/who-we-help/" style="text-decoration: none">Who we help</a>
 <a class="hm" href="/insights/" style="text-decoration: none">Insights</a>
 <a class="hm" href="/about/delzad-dalal/" style="text-decoration: none">About</a>
@@ -76,124 +79,22 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <p style="font-size: 19px; line-height: 1.55; color: #D5DEEC; margin: 0 0 32px">We join up your data, fix what's wrong with it, and automate the admin that eats your week. Fixed prices, plain English, built by someone with 15 years of leading data teams.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a href="/book/" class="btn" style="padding: 15px 24px">Book a free 20-minute call</a>
-<a href="#demo" style="border: 1px solid #8EA3C4; color: #ffffff; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px">Try the dashboard demo</a>
+<a href="/dashboard-demo/" style="border: 1px solid #8EA3C4; color: #ffffff; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px">Try the dashboard demo</a>
 </div>
 </div>
 <div id="demo" style="flex: 1 1 440px; min-width: 0; background: #ffffff; color: #0F1B2D; border-radius: 14px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.25)">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Halden Trade Supply: <span id="deptName">CEO overview</span></div>
-<div style="font-size: 12px; color: #5A6578">Worked example, invented data</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Halden Trade Supply · November 2026</div>
+<div style="font-size: 12px; color: #5A6578">Worked example</div>
 </div>
-<div role="group" aria-label="Department" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px"><button type="button" class="dept" data-dept="overview" aria-pressed="true">CEO overview</button><button type="button" class="dept" data-dept="sales" aria-pressed="false">Sales</button><button type="button" class="dept" data-dept="cash" aria-pressed="false">Cash</button><button type="button" class="dept" data-dept="finance" aria-pressed="false">Finance</button><button type="button" class="dept" data-dept="customers" aria-pressed="false">Customers</button><button type="button" class="dept" data-dept="marketing" aria-pressed="false">Marketing</button></div>
-<div class="panel" data-dept="overview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Sales this week</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£48.2k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: £45k or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 94</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Cash in the bank</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£86k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 8 weeks of costs</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 97</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Gross margin</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">24%</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 25% or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 94</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div><div class="panel" data-dept="sales" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Sales this week</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£48.2k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: £45k or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 94</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Orders this week</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">312</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 300 or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 96</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Average order</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£154</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: £150 or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 92</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div><div class="panel" data-dept="cash" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Cash in the bank</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£86k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 8 weeks of costs</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 97</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Owed to us, over 60 days</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£12.4k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: under £8k</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 88</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Weeks of cash left</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">9</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 8 or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 90</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div><div class="panel" data-dept="finance" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Gross margin</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">24%</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 25% or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 94</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Costs against budget</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">3% over</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: within 2%</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 85</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Profit this month</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£18.6k</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: £20k or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 91</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div><div class="panel" data-dept="customers" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Active trade accounts</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">418</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 400 or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 82</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Repeat rate</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">72%</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 70% or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 89</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Lapsed this quarter</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">23</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: under 20</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 80</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div><div class="panel" data-dept="marketing" style="display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Enquiries this week</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">64</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 60 or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 90</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Cost per enquiry</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">£11</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: under £12</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 86</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div><div style="border: 1px solid #E3E8EF; border-radius: 10px; padding: 12px">
-<div style="font-size: 12px; color: #5A6578">Enquiry to order</div>
-<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 4px 0">31%</div>
-<div style="font-size: 12px; color: #4A5568">Good looks like: 35% or more</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px"><span style="background: #E6F4EA; color: #1E6B3A; padding: 3px 7px; border-radius: 99px">Data quality 84</span><span style="background: #EEF2F8; color: #13294B; padding: 3px 7px; border-radius: 99px">&#10003; Definition signed off</span></div>
-<div style="font-size: 11px; color: #5A6578; margin-top: 8px">Refreshed 06:00 today</div>
-</div></div>
+<p style="margin: 12px 0 14px; background: #13294B; color: #ffffff; border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.45; font-weight: 600">This month: 2 figures behind, 2 to watch, 1 on track. The biggest story is margin.</p>
+<div style="font-size: 12px; color: #5A6578; margin: 0 0 8px"><strong style="color: #13294B">CEO overview</strong> · click any tile to see the context behind it below</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px"><button type="button" class="mt" data-k="sales" data-why="£28k behind target. Two branches are on plan; Watford is £21k short after two contractor accounts ordered less." aria-pressed="false"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #13294B">Sales vs target</span><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #FEF0C7; color: #93370D; white-space: nowrap">Watch</span></span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #13294B; line-height: 1.1">£412k</span><span style="font-size: 11px; color: #5A6578">▲ 6% vs Oct</span></button><button type="button" class="mt" data-k="gm" data-why="Timber and insulation cost prices rose in October, and most of the rise has not reached selling prices yet." aria-pressed="true"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #13294B">Gross margin</span><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #FEE4E2; color: #B42318; white-space: nowrap">Behind</span></span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #13294B; line-height: 1.1">27.8%</span><span style="font-size: 11px; color: #5A6578">▼ 1.4 pts vs Oct</span></button><button type="button" class="mt" data-k="op" data-why="Gross profit is £9.1k lower while overheads held flat: the fall is the margin story, not costs." aria-pressed="false"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #13294B">Operating profit</span><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #FEF0C7; color: #93370D; white-space: nowrap">Watch</span></span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #13294B; line-height: 1.1">£31.6k</span><span style="font-size: 11px; color: #5A6578">▼ 9% vs Oct</span></button><button type="button" class="mt" data-k="cash" data-why="Above the £150k floor. £94k came in against £82k out; VAT of £38k is due on 7 January." aria-pressed="false"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #13294B">Cash in the bank</span><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #DCFAE6; color: #067647; white-space: nowrap">On track</span></span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #13294B; line-height: 1.1">£186k</span><span style="font-size: 11px; color: #5A6578">▲ £12k vs Oct</span></button><button type="button" class="mt" data-k="dso" data-why="Two contractor accounts are 60+ days late and hold £58k between them. Without them it would be 44 days." aria-pressed="false"><span style="display: flex; justify-content: space-between; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 600; color: #13294B">Debtor days</span><span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #FEE4E2; color: #B42318; white-space: nowrap">Behind</span></span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #13294B; line-height: 1.1">52 days</span><span style="font-size: 11px; color: #5A6578">▲ 4 days vs Oct</span></button></div>
+<div aria-live="polite" style="margin-top: 12px; background: #EEF3FA; border-radius: 10px; padding: 12px 14px">
+<div id="mtName" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #13294B">Why: Gross margin</div>
+<div id="mtWhy" style="font-size: 14px; line-height: 1.5; color: #1B2A3A; margin-top: 4px">Timber and insulation cost prices rose in October, and most of the rise has not reached selling prices yet.</div>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 12px; color: #5A6578"><span><span style="color: #067647">✓</span> 5 sources connected · Data quality 96 · definitions signed off</span><a href="/dashboard-demo/" style="font-weight: 700; color: #13294B">Open the full demo →</a></div>
 </div>
 </div>
 </section>
@@ -234,7 +135,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <p style="font-size: 19px; font-weight: 700; line-height: 1.5; margin: 0 0 20px">No more dashboards in five places. Sales, cash, profit, customers, operations, people, marketing and social, from the CEO's numbers down, with each person seeing what they should.</p>
 <p class="muted" style="font-size: 18px; line-height: 1.55; margin: 0 0 28px">And because a number on a dashboard is only as good as the data behind it, you can see exactly what it takes to make it real for your business.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#demo" style="background: #13294B; color: #ffffff; text-decoration: none; font-weight: 600; padding: 15px 22px; border-radius: 8px">Explore the demo</a>
+<a href="/dashboard-demo/" style="background: #13294B; color: #ffffff; text-decoration: none; font-weight: 600; padding: 15px 22px; border-radius: 8px">Explore the demo</a>
 <a href="/services/#bi" class="btn2">Dashboard prices</a>
 </div>
 </div>
@@ -323,9 +224,9 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <a href="/book/" class="btn" style="padding: 16px 28px">Book a free call</a>
 </div>
 </section>
-<script>(function(){var b=document.querySelectorAll('.dept'),p=document.querySelectorAll('.panel'),n=document.getElementById('deptName');
-b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});
-p.forEach(function(q){q.style.display=q.getAttribute('data-dept')===x.getAttribute('data-dept')?'grid':'none'});n.textContent=x.textContent;})});})();</script>
+<script>(function(){var t=document.querySelectorAll('.mt'),n=document.getElementById('mtName'),w=document.getElementById('mtWhy');
+t.forEach(function(x){x.addEventListener('click',function(){t.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});
+n.textContent='Why: '+x.querySelector('span span').textContent;w.textContent=x.getAttribute('data-why');})});})();</script>
 
 <footer style="background: #0F2A44; color: #C9D6E3; padding: 40px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 15px">

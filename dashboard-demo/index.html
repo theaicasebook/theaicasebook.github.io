@@ -9,7 +9,6 @@ try{if(localStorage.getItem('mt_consent')==='yes')mtLoadTag();}catch(e){}</scrip
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard demo: Halden Trade Supply (worked example) | Model and Table</title>
 <meta name="description" content="Click through a Model and Table Core dashboard on a worked example: ten figures, the story behind each one, and how the data is fed and checked.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://modelandtable.com/dashboard-demo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dashboard demo | Model and Table">
@@ -44,6 +43,9 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .step{width:44px;height:44px;border-radius:8px;border:1px solid #C9D3E1;background:#ffffff;font-size:20px;cursor:pointer;color:#13294B}
 .dept{border-radius:99px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;min-height:36px;border:1px solid #C9D3E1;background:#ffffff;color:#13294B}
 .dept[aria-pressed=true]{background:#13294B;color:#ffffff;border-color:#13294B}
+.mt{font:inherit;text-align:left;cursor:pointer;background:#ffffff;border:1px solid #D6E4F2;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:44px}
+.mt[aria-pressed=true]{border:2px solid #13294B;padding:9px}
+.mt:focus-visible{outline:3px solid #C2560F;outline-offset:2px}
 .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:#C2560F;color:#ffffff;font-size:12px;font-weight:700}
 @media (max-width:760px){header nav a.hm{display:none}h1{font-size:38px !important}h2{font-size:30px !important}}
 
@@ -81,7 +83,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
 <a href="/services/" style="text-decoration: none">Services and prices</a>
-<a class="hm" href="/#dashboard" style="text-decoration: none">Dashboard demo</a>
+<a class="hm" href="/dashboard-demo/" style="text-decoration: none">Dashboard demo</a>
 <a class="hm" href="/who-we-help/" style="text-decoration: none">Who we help</a>
 <a class="hm" href="/insights/" style="text-decoration: none">Insights</a>
 <a class="hm" href="/about/delzad-dalal/" style="text-decoration: none">About</a>
