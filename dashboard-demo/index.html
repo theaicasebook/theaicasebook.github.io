@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+function mtLoadTag(){if(window.mtTag)return;window.mtTag=1;gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('js',new Date());var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-K9MPRGXV';document.head.appendChild(s);}
+try{if(localStorage.getItem('mt_consent')==='yes')mtLoadTag();}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard demo: Halden Trade Supply (worked example) | Model and Table</title>
+<meta name="description" content="Click through a Model and Table Core dashboard on a worked example: ten figures, the story behind each one, and how the data is fed and checked.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://modelandtable.com/dashboard-demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dashboard demo | Model and Table">
+<meta property="og:description" content="One dashboard for every number that runs your business, automations that give you your evenings back, and AI only where it pays. Fixed prices, from £299.">
+<meta property="og:url" content="https://modelandtable.com/dashboard-demo/">
+<meta property="og:image" content="https://modelandtable.com/img/report-score.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#13294B}a:hover{color:#C2560F}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-block;background:#C2560F;color:#ffffff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px}
+.btn:hover{background:#A84A0C;color:#ffffff}
+.btn2{display:inline-block;border:1px solid #13294B;background:#ffffff;color:#13294B;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:8px}
+.btn2:hover{background:#EEF3FA;color:#13294B}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#ffffff;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:13px;font-weight:600;color:#5A6578}
+.price{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
+.price span{font-size:16px;font-weight:500;color:#4A5568}
+.tag{background:#FDEBDD;color:#7A3307;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.muted{color:#4A5568}
+.card ul{margin:0;padding-left:18px;color:#2D3748;line-height:1.7;font-size:15px}
+.card .go{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+.card .go a{font-size:15px;padding:11px 16px}
+.pill{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.step{width:44px;height:44px;border-radius:8px;border:1px solid #C9D3E1;background:#ffffff;font-size:20px;cursor:pointer;color:#13294B}
+.dept{border-radius:99px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;min-height:36px;border:1px solid #C9D3E1;background:#ffffff;color:#13294B}
+.dept[aria-pressed=true]{background:#13294B;color:#ffffff;border-color:#13294B}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:99px;background:#C2560F;color:#ffffff;font-size:12px;font-weight:700}
+@media (max-width:760px){header nav a.hm{display:none}h1{font-size:38px !important}h2{font-size:30px !important}}
+
+.dd{max-width:1440px;margin:0 auto;padding:28px 32px 8px;display:flex;flex-direction:column;gap:18px;color:#1B2A3A}
+.dd h2.sec{margin:0;font:600 15px 'Space Grotesk',sans-serif;color:#13294B}
+.dd .hint{font:500 12px Inter,sans-serif;color:#5B6B7B;margin-left:10px}
+.dd .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dd .tile{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid #D6E4F2;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;color:inherit}
+.dd .tile[aria-pressed=true]{border:2px solid #13294B;padding:15px}
+.dd .tile:focus-visible{outline:3px solid #C2560F;outline-offset:2px}
+.dd .chip{font:600 11px Inter,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dd .val{font:700 30px 'Space Grotesk',sans-serif;color:#13294B;line-height:1}
+.dd .tiles.more .val{font-size:24px}
+.dd .small{font:500 11px Inter,sans-serif;color:#5B6B7B}
+.dd .bullet{position:relative;height:8px;background:#EEF3FA;border-radius:4px}.dd .bullet i{display:block;height:8px;border-radius:4px}.dd .bullet b{position:absolute;top:-3px;width:2px;height:14px;background:#13294B}
+.dd .panel{background:#fff;border:1px solid #D6E4F2;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.dd .drv{display:flex;flex-direction:column;gap:5px}.dd .drv .bar{height:10px;background:#EEF3FA;border-radius:5px}.dd .drv .bar i{display:block;height:10px;background:#13294B;border-radius:5px}
+.cmp{max-width:1200px;margin:24px auto 0;padding:0 32px}
+.cmp table{border-collapse:separate;border-spacing:0;overflow:hidden;width:100%;border:1px solid #D6E4F2;border-radius:16px;background:#fff;font:400 15px/1.5 Inter,sans-serif;color:#1B2A3A}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid #D6E4F2;vertical-align:top;text-align:left}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:none}
+.cmp thead th{background:#13294B;color:#fff;font:700 17px 'Space Grotesk',sans-serif}
+.cmp tbody th{font-weight:600;color:#13294B}
+@media (max-width:760px){.dd h2.sec,#trust h2{font-size:15px !important}#cmph{font-size:26px !important}}
+@media (max-width:640px){.dd,.cmp{padding-left:16px;padding-right:16px}.dd .hint{display:block;margin:4px 0 0}.cmp table{font-size:14px}.cmp th,.cmp td{padding:10px}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F5F8FC; line-height: 1.5">
+<header style="border-bottom: 1px solid #E3E8EF; background: #ffffff">
+<div class="w" style="padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0F2A44">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 100 100"><polygon points="12,30 50,52 50,94 12,72" fill="#1F4E79"></polygon><polygon points="50,52 88,30 88,72 50,94" fill="#0F2A44"></polygon><polygon points="50,8 69,19 50,30 31,19" fill="#EEF3F8" stroke="#1F4E79" stroke-width="1.6" stroke-linejoin="round"></polygon><polygon points="69,19 88,30 69,41 50,30" fill="#EEF3F8" stroke="#1F4E79" stroke-width="1.6" stroke-linejoin="round"></polygon><polygon points="31,19 50,30 31,41 12,30" fill="#EEF3F8" stroke="#1F4E79" stroke-width="1.6" stroke-linejoin="round"></polygon><polygon points="50,30 69,41 50,52 31,41" fill="#FF6719" stroke="#1F4E79" stroke-width="1.6" stroke-linejoin="round"></polygon><text font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="31" text-anchor="middle" fill="#ffffff" transform="matrix(1,0.5789,0,1,12,30)" x="19" y="34">M</text><text font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="31" text-anchor="middle" fill="#FF6719" transform="matrix(1,-0.5789,0,1,50,52)" x="19" y="34">T</text></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; letter-spacing: 0.01em">Model and Table</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6B7B">Data &amp; AI Advisory</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="/services/" style="text-decoration: none">Services and prices</a>
+<a class="hm" href="/#dashboard" style="text-decoration: none">Dashboard demo</a>
+<a class="hm" href="/who-we-help/" style="text-decoration: none">Who we help</a>
+<a class="hm" href="/insights/" style="text-decoration: none">Insights</a>
+<a class="hm" href="/about/delzad-dalal/" style="text-decoration: none">About</a>
+<a href="/book/" class="btn" style="padding: 12px 18px">Book a free call</a>
+</nav>
+</div>
+</header>
+<main>
+<section style="max-width:1440px;margin:0 auto;padding:40px 32px 0">
+<p style="margin:0 0 8px;font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B8410A">Dashboard Core · demo</p>
+<h1 style="margin:0 0 10px;font:700 38px/1.15 'Space Grotesk',sans-serif;color:#0F2A44">One honest screen for the whole business</h1>
+<p style="margin:0;max-width:70ch;font-size:18px;color:#3E4D5C">Ten figures chosen with you, the story behind every one of them, and proof of where the numbers come from. Click around: this is Halden Trade Supply, a worked example.</p>
+</section>
+<div class="dd" id="dd">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div><div style="font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5B6B7B">Model and Table · Dashboard Core · worked example</div>
+<div style="margin:2px 0 0;font:700 26px 'Space Grotesk',sans-serif;color:#13294B">Halden Trade Supply · November 2026</div></div>
+<label style="display:flex;align-items:center;gap:6px;font:500 13px Inter,sans-serif;color:#5B6B7B">Period <select style="font:inherit;border:1px solid #D6E4F2;border-radius:8px;padding:6px 8px;background:#fff;color:#13294B"><option>This month</option><option>Last month</option><option>Year to date</option></select></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font:500 12px Inter,sans-serif;color:#5B6B7B"><span><span style="color:#067647">✓</span> All 5 sources connected</span><span>Data quality 96 / 100</span><span>10 of 10 definitions signed off</span><span>Refreshed today 06:00</span><a href="#trust" style="font-weight:600;color:#13294B">How this is fed and checked ↓</a></div>
+<div style="background:#13294B;color:#fff;border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center">
+<p style="margin:0;flex:1 1 420px;font:600 20px/1.4 'Space Grotesk',sans-serif">This month: 3 figures are behind, 4 need watching, 3 are on track. The biggest story is margin: supplier price rises have not reached selling prices.</p>
+<div style="display:flex;gap:10px;font:600 13px Inter,sans-serif;flex-wrap:wrap"><span style="background:#FEE4E2;color:#B42318;padding:6px 12px;border-radius:999px">3 behind</span><span style="background:#FEF0C7;color:#93370D;padding:6px 12px;border-radius:999px">4 watch</span><span style="background:#DCFAE6;color:#067647;padding:6px 12px;border-radius:999px">3 on track</span></div>
+</div>
+<h2 class="sec">CEO overview<span class="hint">Click any tile to see the context behind it below</span></h2>
+<div class="tiles" id="ceo"></div>
+<h2 class="sec">Supporting measures<span class="hint">Click any tile to see the context behind it below</span></h2>
+<div class="tiles more" id="more"></div>
+<div style="font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5B6B7B;margin-top:4px">Why it looks like this</div>
+<section class="panel" id="detail" aria-live="polite"></section>
+</div>
+<section id="trust" aria-label="How this dashboard is fed and checked" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 0 32px 32px; font-family: Inter, sans-serif">
+<div style="background: #fff; border: 1px solid #D6E4F2; border-radius: 16px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 20px 32px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: 600 15px 'Space Grotesk', sans-serif; color: #13294B">Connected to</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font: 500 13px Inter, sans-serif; color: #1B2A3A">
+<span><span style="color: #067647; font-weight: 700">✓</span> Accounts software</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> ERP (orders and stock)</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> CRM</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> Bank feed</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> Data warehouse</span>
+</div>
+<span style="font: 400 12px Inter, sans-serif; color: #5B6B7B">Read straight from your systems every morning. No hand-edited spreadsheets.</span>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: 600 15px 'Space Grotesk', sans-serif; color: #13294B">Data quality</h2>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font: 700 28px 'Space Grotesk', sans-serif; color: #13294B">96</span><span style="font: 500 13px Inter, sans-serif; color: #5B6B7B">out of 100 · checked at every refresh</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; font: 500 13px Inter, sans-serif; color: #1B2A3A">
+<span>Complete, accurate and on time, scored per source</span>
+<span>3 open issues: 12 duplicate customers, 4 products with no cost price, 1 late bank feed</span>
+</div>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font: 600 15px 'Space Grotesk', sans-serif; color: #13294B">Data governance</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; font: 500 13px Inter, sans-serif; color: #1B2A3A">
+<span><span style="color: #067647; font-weight: 700">✓</span> Every figure has a definition you signed off</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> Every figure has a named owner in your team</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> Sign-in with multi-factor authentication</span>
+<span><span style="color: #067647; font-weight: 700">✓</span> Changes to a definition are logged and dated</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cmp" aria-labelledby="cmph">
+<h2 id="cmph" style="margin:24px 0 8px;font:700 30px 'Space Grotesk',sans-serif;color:#0F2A44">Core or Full: what's in each</h2>
+<p style="margin:0 0 18px;font-size:17px;color:#3E4D5C">Core gives the owner one honest screen for the business. Full brings every team onto it, with the data fixed at source.</p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col" style="width:22%"><span class="visually-hidden" style="position:absolute;left:-9999px">Feature</span></th><th scope="col" style="width:39%">Core</th><th scope="col" style="width:39%">Full</th></tr></thead><tbody>
+<tr><th scope="row">What you see</th><td>10 figures chosen with you: 5 for the CEO overview, 5 more across Sales, Cash, Profit and Customers</td><td>Everything in Core, plus Operations, People, Marketing, Social media and Suppliers lenses</td></tr>
+<tr><th scope="row">The why behind every figure</th><td>✓ Click any figure to see what moved it</td><td>✓ The same, across every lens</td></tr>
+<tr><th scope="row">Your own custom figures</th><td>–</td><td>✓ Defined and signed off with you</td></tr>
+<tr><th scope="row">Refresh</th><td>Every morning</td><td>Near real-time, or several times a day where it matters</td></tr>
+<tr><th scope="row">Who can see it</th><td>Up to 3 named users, sign-in with multi-factor authentication</td><td>Role-based access: each team sees its own lenses; sensitive figures locked to the right people</td></tr>
+<tr><th scope="row">Alerts</th><td>–</td><td>✓ Cash-flow alert before you dip below your floor</td></tr>
+<tr><th scope="row">Data quality</th><td>Spots problems: missing values, stale feeds, duplicates, impossible values, totals that don't match</td><td>Spots and fixes them: duplicates merged, totals reconciled, systems matched, hand-edited files replaced</td></tr>
+<tr><th scope="row">Data governance</th><td>✓ Every definition signed off, with a named owner and a dated record</td><td>✓ Plus definition workshops and a governance framework across all your systems</td></tr>
+<tr><th scope="row">Built on</th><td>Your accounts, ERP or till system, CRM and bank feed</td><td>A data model across all your systems</td></tr>
+<tr><th scope="row">Price</th><td>£1,500 for our first five clients (then £1,750, then £1,950)</td><td>Typically £4,000 to £8,000, fixed after the BI maturity assessment</td></tr>
+<tr><th scope="row">Keep it running</th><td>Essentials plan, £395 a month</td><td>Growth plan, £895 a month</td></tr>
+</tbody></table></div>
+<p style="margin:12px 0 0;font-size:13px;color:#5B6B7B">Every figure is calculated to your organisation's agreed definition. Extra users £10 a month each. The assessment fee is credited if you go ahead within 60 days.</p>
+<div style="margin:32px 0 48px;padding:28px 32px;background:#0F2A44;color:#E8EEF4;border-radius:12px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between">
+<div><div style="font:700 24px 'Space Grotesk',sans-serif;color:#fff">Want this for your business?</div><div style="font-size:16px;margin-top:4px">Start with the BI maturity assessment and we'll tell you what your ten figures should be.</div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/services/#bi" class="btn" style="padding:13px 20px">See prices</a><a href="/book/" style="color:#fff;font-weight:600;padding:13px 4px">Book a free call →</a></div>
+</div>
+</section>
+</main>
+<script>
+
+const ST={red:{bg:'#FEE4E2',fg:'#B42318',label:'Behind',bar:'#D92D20'},amber:{bg:'#FEF0C7',fg:'#93370D',label:'Watch',bar:'#DC6803'},green:{bg:'#DCFAE6',fg:'#067647',label:'On track',bar:'#17B26A'}};
+const KPIS=[
+{id:'sales',ceo:1,name:'Sales vs target',val:'£412k',delta:'▲ 6% vs Oct',st:'amber',good:'Target £440k',dq:98,p:78,t:83,s:[380,395,402,371,389,412],tv:440,why:'£28k behind target. Two branches are on plan; Watford is £21k short after two large contractor accounts ordered less.',dr:[['Watford branch','−£21k',100],['Contractor accounts ordering less','−£15k',71],['Counter (walk-in) sales','+£8k',38]]},
+{id:'gm',ceo:1,name:'Gross margin',val:'27.8%',delta:'▼ 1.4 pts vs Oct',st:'red',good:'Good: 30% or more',dq:96,p:77,t:83,s:[30.4,30.1,29.9,29.6,29.2,27.8],tv:30,why:'Timber and insulation cost prices rose in October, and most of the rise has not reached our selling prices yet.',dr:[['Supplier price rises not passed on','−0.9 pts',100],['More low-margin cement in the mix','−0.3 pts',33],['Extra discounts to 3 accounts','−0.2 pts',22]]},
+{id:'op',ceo:1,name:'Operating profit',val:'£31.6k',delta:'▼ 9% vs Oct',st:'amber',good:'Target £38k',dq:97,p:69,t:83,s:[36.2,37.9,35.1,33.8,34.7,31.6],tv:38,why:'Gross profit is £9.1k lower while overheads held flat: the fall is the margin story, not costs.',dr:[['Lower gross profit','−£9.1k',100],['Delivery fuel','−£0.6k',7],['Other overheads','+£0.4k',5]]},
+{id:'cash',ceo:1,name:'Cash in the bank',val:'£186k',delta:'▲ £12k vs Oct',st:'green',good:'Floor £150k',dq:99,p:85,t:68,s:[162,170,158,166,174,186],tv:150,why:'Above the floor. £94k came in against £82k out this month. VAT of £38k is due on 7 January.',dr:[['Customer receipts','+£94k',100],['Supplier payments','−£61k',65],['Wages and overheads','−£21k',22]]},
+{id:'dso',ceo:1,name:'Debtor days',val:'52 days',delta:'▲ 4 days vs Oct',st:'red',good:'Good: 45 days or fewer',dq:95,p:80,t:69,s:[44,45,47,46,48,52],tv:45,why:'Two contractor accounts are 60+ days late and hold £58k between them. Without them we would be at 44 days.',dr:[['Kestrel Build, 74 days late','£34k',100],['Marsh and Sons, 63 days late','£24k',71],['All other accounts','44 days',40]]},
+{id:'growth',ceo:0,name:'Revenue growth',val:'+3.1%',delta:'vs Nov 2025',st:'amber',good:'Target +5%',dq:98,p:39,t:62,s:[5.8,4.9,4.2,2.6,3.4,3.1],tv:5,why:'New trade accounts added £19k, but lapsed accounts took £16k back off.',dr:[['New trade accounts','+£19k',100],['Existing customers buying more','+£9k',47],['Lapsed accounts','−£16k',84]]},
+{id:'weeks',ceo:0,name:'Weeks of cash left',val:'9.4 wks',delta:'▲ 0.6 vs Oct',st:'green',good:'Good: 8 weeks or more',dq:97,p:78,t:67,s:[8.2,8.6,7.9,8.4,8.8,9.4],tv:8,why:'Outgoings average £19.8k a week. The January VAT bill takes this to about 7.5 weeks unless the two late accounts pay.',dr:[['VAT due 7 January','−1.9 wks',66],['Late debts, if collected','+2.9 wks',100],['Weekly outgoings trend','flat',10]]},
+{id:'lapsed',ceo:0,name:'Lapsed customers',val:'23',delta:'▲ 5 vs Oct',st:'red',good:'Good: 15 or fewer',dq:92,p:77,t:50,s:[14,15,17,16,18,23],tv:15,why:'23 regular accounts have gone quiet past their usual gap. They normally spend £16k a month; 9 sit on one rep’s patch.',dr:[['North patch','9 accounts',100],['Counter accounts','8 accounts',89],['South patch','6 accounts',67]]},
+{id:'turn',ceo:0,name:'Stock turn',val:'6.2×',delta:'▲ 0.2 vs Oct',st:'green',good:'Good: 6× a year or more',dq:94,p:78,t:75,s:[5.6,5.8,5.9,5.9,6.0,6.2],tv:6,why:'On target overall, but £27k of garden products has not sold in six months.',dr:[['Timber and sheet','9.1×',100],['Plumbing','5.4×',59],['Garden products','1.8×',20]]},
+{id:'quotes',ceo:0,name:'Quote conversion',val:'34%',delta:'▼ 2 pts vs Oct',st:'amber',good:'Target 38%',dq:93,p:68,t:76,s:[39,37,38,36,36,34],tv:38,why:'Quotes over £5k are winning only 22%. Most lost quotes say price, and big quotes took 3.4 days to send.',dr:[['Quotes under £1k','47%',100],['£1k to £5k','36%',77],['Over £5k','22%',47]]}];
+function spark(s,w,h,tv){const all=s.concat(tv==null?[]:[tv]);const mn=Math.min(...all),mx=Math.max(...all),r=(mx-mn)||1;const pad=4;const pts=s.map((v,i)=>({x:+(pad+i*(w-2*pad)/(s.length-1)).toFixed(1),y:+(pad+(1-(v-mn)/r)*(h-2*pad)).toFixed(1)}));const ty=tv==null?0:+(pad+(1-(tv-mn)/r)*(h-2*pad)).toFixed(1);return {line:pts.map(p=>p.x+','+p.y).join(' '),dots:pts,ty};}
+function decorate(k,sel){const st=ST[k.st];const sp=spark(k.s,120,34,null);return Object.assign({},k,{chipBg:st.bg,chipFg:st.fg,chipLabel:st.label,barColor:st.bar,pw:k.p+'%',tl:k.t+'%',line:sp.line,dots:sp.dots,dq:'DQ '+k.dq,isSel:k.id===sel,ring:k.id===sel?'2px solid #13294B':'1px solid #D6E4F2',drv:k.dr.map(d=>({label:d[0],v:d[1],w:d[2]+'%'}))});}
+
+(function(){
+var M=['Jun','Jul','Aug','Sep','Oct','Nov'],sel='gm';
+function tile(k){return '<button class="tile" type="button" data-id="'+k.id+'" aria-pressed="'+(k.id===sel)+'">'+
+'<span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font:600 13px Inter,sans-serif;color:#13294B">'+k.name+'</span><span class="chip" style="background:'+k.chipBg+';color:'+k.chipFg+'">'+k.chipLabel+'</span></span>'+
+'<span style="display:flex;flex-direction:column;gap:2px"><span class="val">'+k.val+'</span><span class="small">'+k.delta+'</span></span>'+
+'<svg viewBox="0 0 120 34" aria-hidden="true" style="width:100%;height:auto;max-height:44px"><polyline points="'+k.line+'" fill="none" stroke="#13294B" stroke-width="1.5"/>'+k.dots.map(function(d){return '<circle cx="'+d.x+'" cy="'+d.y+'" r="2.4" fill="#fff" stroke="#13294B" stroke-width="1.5"/>';}).join('')+'</svg>'+
+'<span class="bullet"><i style="width:'+k.pw+';background:'+k.barColor+'"></i><b style="left:'+k.tl+'"></b></span>'+
+'<span style="display:flex;justify-content:space-between;gap:6px" class="small"><span>'+k.good+'</span><span>'+k.dq+' · ✓ signed off</span></span></button>';}
+function detail(s){var sp=spark(s.s,520,150,s.tv),ty=sp.ty+18;
+var pts=sp.dots.map(function(d,i){return {x:d.x+20,y:d.y+18,v:s.s[i],m:M[i]};});
+var line=pts.map(function(p){return p.x+','+p.y;}).join(' ');
+return '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start"><div><div style="display:flex;align-items:center;gap:10px"><h3 style="margin:0;font:700 24px \'Space Grotesk\',sans-serif;color:#13294B">'+s.name+'</h3><span class="chip" style="font-size:12px;padding:3px 10px;background:'+s.chipBg+';color:'+s.chipFg+'">'+s.chipLabel+'</span></div>'+
+'<div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 44px \'Space Grotesk\',sans-serif;color:#13294B;line-height:1.1">'+s.val+'</span><span class="small" style="font-size:12px">'+s.delta+'</span></div></div>'+
+'<div class="small" style="font-size:12px;display:flex;flex-direction:column;gap:3px;text-align:right"><span>'+s.good+'</span><span>'+s.dq+' · ✓ definition signed off</span><span>Refreshed today 06:00</span></div></div>'+
+'<p style="margin:0;font:500 18px/1.5 Inter,sans-serif;max-width:70ch">'+s.why+'</p>'+
+'<div style="display:flex;flex-wrap:wrap;gap:24px"><figure style="margin:0;flex:2 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px"><figcaption style="font:600 13px Inter,sans-serif;color:#13294B">Last six months <span style="font-weight:400;color:#5B6B7B">· dashed line is the target</span></figcaption>'+
+'<svg viewBox="0 0 560 200" role="img" aria-label="'+s.name+' over the last six months" style="width:100%;height:auto"><line x1="20" x2="540" y1="'+ty+'" y2="'+ty+'" stroke="#C2560F" stroke-width="1.5" stroke-dasharray="6 5"/><polyline points="'+line+'" fill="none" stroke="#13294B" stroke-width="2.5"/>'+
+pts.map(function(p){return '<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#fff" stroke="#13294B" stroke-width="2.5"/><text x="'+p.x+'" y="'+(p.y-12)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#1B2A3A">'+p.v+'</text><text x="'+p.x+'" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#5B6B7B">'+p.m+'</text>';}).join('')+'</svg></figure>'+
+'<div style="flex:1 1 240px;display:flex;flex-direction:column;gap:12px"><div style="font:600 13px Inter,sans-serif;color:#13294B">What moved it</div>'+
+s.drv.map(function(d){return '<div class="drv"><div style="display:flex;justify-content:space-between;gap:8px;font:500 13px Inter,sans-serif"><span>'+d.label+'</span><strong>'+d.v+'</strong></div><div class="bar"><i style="width:'+d.w+'"></i></div></div>';}).join('')+
+'<span class="small" style="font-size:13px">In the live dashboard, this opens the accounts and invoices behind it.</span></div></div>';}
+function render(){var all=KPIS.map(function(k){return decorate(k,sel);});
+document.getElementById('ceo').innerHTML=all.filter(function(k){return k.ceo;}).map(tile).join('');
+document.getElementById('more').innerHTML=all.filter(function(k){return !k.ceo;}).map(tile).join('');
+document.getElementById('detail').innerHTML=detail(all.filter(function(k){return k.id===sel;})[0]);}
+document.getElementById('dd').addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;sel=b.getAttribute('data-id');render();
+var p=document.getElementById('detail');if(p.getBoundingClientRect().top>window.innerHeight*0.6)p.scrollIntoView({behavior:'smooth',block:'start'});
+var nb=document.querySelector('.tile[data-id="'+sel+'"]');if(nb)nb.focus({preventScroll:true});});
+render();})();
+</script>
+<footer style="background: #0F2A44; color: #C9D6E3; padding: 40px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; font-size: 15px">
+<div style="flex: 1 1 360px">
+<p style="margin: 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; color: #ffffff">Model and Table</p>
+<p style="margin: 0 0 14px">Data and AI advisory for small and mid-sized organisations.</p>
+<p style="margin: 0; font-size: 13px; color: #9FB2C6">© 2026 Model and Table. Model and Table is a trading name of Delzad Dalal, sole trader. 124 City Road, London, EC1V 2NX, United Kingdom.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="mailto:delzad@modelandtable.com" style="color: #ffffff">delzad@modelandtable.com</a>
+<a href="/book/" style="color: #ffffff">Book a free 20-minute call</a>
+<a href="https://x.com/modelandtable" style="color: #ffffff">X</a>
+<a href="/privacy/" style="color: #ffffff">Privacy and cookies</a>
+<a href="#" onclick="mtCookieSettings();return false" style="color: #ffffff">Cookie settings</a>
+</div>
+</div>
+</footer>
+
+</div>
+<script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','gclid','twclid'],t={},h=false;
+k.forEach(function(x){if(q.get(x)){t[x]=q.get(x);h=true}});
+try{if(h)sessionStorage.setItem('mt_src',JSON.stringify(t));else t=JSON.parse(sessionStorage.getItem('mt_src')||'{}')}catch(e){}
+if(!Object.keys(t).length)return;
+var ref=[t.utm_source,t.utm_medium,t.utm_campaign].filter(Boolean).join('-').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,200);
+document.querySelectorAll('a[href*="cal.com/modelandtable"],a[href*="buy.stripe.com"]').forEach(function(a){var u=new URL(a.href);
+if(u.hostname.indexOf('stripe')>-1){if(ref)u.searchParams.set('client_reference_id',ref)}else{Object.keys(t).forEach(function(x){u.searchParams.set(x,t[x])})}
+a.href=u.toString()})}catch(e){}})();</script>
+<div id="mt-cc" role="dialog" aria-label="Cookie choice" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#0F2A44;color:#E8EEF4;border-left:6px solid #FF6719;border-radius:8px;padding:18px 20px;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 12px">We'd like to use cookies to see which of our ads bring people to this site. Nothing is set unless you accept. <a href="/privacy/" style="color:#fff">Privacy and cookies</a></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="mtChoose('yes')" style="flex:1 1 120px;background:#FF6719;color:#0F2A44;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer">Accept</button><button type="button" onclick="mtChoose('no')" style="flex:1 1 120px;background:#fff;color:#0F2A44;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer">Reject</button></div></div>
+<script>function mtChoose(v){try{localStorage.setItem('mt_consent',v);}catch(e){}document.getElementById('mt-cc').style.display='none';if(v==='yes')mtLoadTag();else if(window.mtTag)location.reload();}
+function mtCookieSettings(){try{localStorage.removeItem('mt_consent');}catch(e){}document.getElementById('mt-cc').style.display='block';}
+(function(){var c=null;try{c=localStorage.getItem('mt_consent');}catch(e){}if(c!=='yes'&&c!=='no')document.getElementById('mt-cc').style.display='block';})();</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a09c6dc587e446a69daf29a68c9ff367"}'></script>
+</body>
+</html>
+
