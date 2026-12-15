@@ -41,6 +41,8 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .pick:focus-visible{outline:3px solid #F1D5BF;outline-offset:2px}
 .badge{margin:0;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;color:#13294B;background:#EEF3F8}
 .badge.on{color:#ffffff;background:#A84A0C}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1px solid #13294B;color:#13294B;background:#ffffff;text-decoration:none;font-weight:600;padding:0 22px;border-radius:8px}
+.btn2:hover{background:#EEF3FA;color:#13294B}
 .t{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;font-size:16px;background:#ffffff}
 .t th,.t td{padding:18px 20px;border-bottom:1px solid #E3E8EF;text-align:left;color:#2D3748}
 .t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
@@ -91,7 +93,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
 <h2 id="p-name" class="h2" style="font-size:32px">Quotes assistant</h2>
-<p id="p-badge" class="badge on">Live demo early January</p>
+<p id="p-badge" class="badge on">Try the live demo</p>
 </div>
 <div><p class="lab" style="color:#A84A0C">The problem</p><p id="p-quote" style="margin:0;font-size:18px;font-weight:600;color:#13294B;line-height:1.4">Jobs are lost while quotes sit in a pile.</p></div>
 <div><p class="lab" style="color:#A84A0C">The fix</p>
@@ -103,6 +105,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <div><p class="lab">You stay in charge</p><p id="p-charge" class="small">Nothing goes to a customer until someone on your team has approved it.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a id="p-talk" href="/book/" class="btn">Talk to us about this one</a>
+<a id="p-demo" href="https://biservicesdemo.modelandtable.com/quotes" class="btn2" data-cta="quotes-demo">Try the live demo</a>
 </div>
 </div>
 <div style="flex:1 1 340px;min-width:0;background:#F5F7FA;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
@@ -197,7 +200,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <script>
 (function(){
 var A=[
-{id:'quotes',pain:'Quotes go out late, and nobody follows up',name:'Quotes assistant',badge:'Live demo early January',on:true,quote:'Jobs are lost while quotes sit in a pile.',does:['Reads the enquiry however it arrives: email, a WhatsApp message, a photo of a list','Works out the quantities and prices it from your own prices, stock and account bands','Sends it once you’ve approved it, follows it up, and turns a yes into an order and invoice'],charge:'Nothing goes to a customer until someone on your team has approved it.',proof:'Quote turnaround, win rate and value won'},
+{id:'quotes',pain:'Quotes go out late, and nobody follows up',name:'Quotes assistant',badge:'Try the live demo',on:true,demo:true,quote:'Jobs are lost while quotes sit in a pile.',does:['Reads the enquiry however it arrives: email, a WhatsApp message, a photo of a list','Works out the quantities and prices it from your own prices, stock and account bands','Sends it once you’ve approved it, follows it up, and turns a yes into an order and invoice'],charge:'Nothing goes to a customer until someone on your team has approved it.',proof:'Quote turnaround, win rate and value won'},
 {id:'enquiries',pain:'Enquiries get lost when the counter is busy',name:'Enquiries assistant',quote:'By the time someone rings back, the customer has bought elsewhere.',does:['Replies to web and email enquiries within minutes','Logs every one: who, what, which branch','Books deliveries and callbacks with the right person'],charge:'Anything unusual is handed straight to your team.',proof:'Response time and enquiries turned into orders'},
 {id:'ledger',pain:'Supplier invoices keyed in by hand',name:'Purchase ledger assistant',quote:'Someone spends days each month typing invoices in.',does:['Reads each supplier invoice as it arrives','Matches it to the order and the delivery','Flags price and quantity differences'],charge:'You approve anything that doesn’t match.',proof:'Invoices matched without keying, and hours saved'},
 {id:'credit',pain:'Money owed, and no time to chase it',name:'Credit control assistant',quote:'Chasing only starts when the bank balance gets tight.',does:['Sends polite reminders before and after the due date','Keeps a note of every promise to pay','Shows your cash for the weeks ahead'],charge:'You choose who it contacts and what it says.',proof:'Debtor days and weeks of cash'},
@@ -211,7 +214,7 @@ function show(id,user){var a=A.filter(function(x){return x.id===id})[0];if(!a)re
 box.querySelectorAll('.pick').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-id')===id?'true':'false')});
 $('p-name').textContent=a.name;var bd=$('p-badge');bd.textContent=a.badge||'Built to your process';bd.className='badge'+(a.on?' on':'');
 $('p-quote').textContent=a.quote;var ul=$('p-does');ul.innerHTML='';a.does.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-$('p-charge').textContent=a.charge;$('p-proof').textContent=a.proof;$('p-talk').href='/book/?topic='+a.id;
+$('p-charge').textContent=a.charge;$('p-demo').style.display=a.demo?'':'none';$('p-proof').textContent=a.proof;$('p-talk').href='/book/?topic='+a.id;
 if(user){dl({event:'agents_problem_click',problem:id});if(window.innerWidth<760){try{$('panel').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}}
 A.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='pick';b.setAttribute('data-id',a.id);b.setAttribute('aria-pressed',a.id===cur?'true':'false');b.setAttribute('aria-controls','panel');
 b.innerHTML='<span style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg><span></span></span><span aria-hidden="true" style="font-size:20px">→</span>';
